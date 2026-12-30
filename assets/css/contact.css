@@ -1,0 +1,186 @@
+/* ---------- contact ---------- */
+
+.contact {
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+.contact .eyebrow {
+  color: color-mix(in srgb, var(--panel-fg) 62%, transparent);
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .cgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--dial);
+  border-radius: 4px;
+}
+
+.next .big {
+  font: 500 clamp(30px, 5vw, 46px) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dial);
+}
+
+.next p {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--panel-fg) 82%, transparent);
+}
+
+.info {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--panel-fg) 18%, transparent);
+}
+
+.info li:first-child {
+  border-top: 1px solid color-mix(in srgb, var(--panel-fg) 18%, transparent);
+}
+
+.info .k {
+  font: 400 11.5px/1.6 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--panel-fg) 62%, transparent);
+}
+
+.info .v {
+  font-size: 16.5px;
+  overflow-wrap: anywhere;
+}
+
+.info .v small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--panel-fg) 62%, transparent);
+}
+
+.info .v .chip {
+  padding: 5px 9px;
+  color: var(--panel-fg);
+  border-color: color-mix(in srgb, var(--panel-fg) 40%, transparent);
+}
+
+@media (max-width: 480px) {
+  .info li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* contact form */
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--panel-fg) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--panel-fg) 20%, transparent);
+  border-radius: 4px;
+}
+
+.composer h3 {
+  color: var(--panel-fg);
+}
+
+.composer .hint {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--panel-fg) 72%, transparent);
+}
+
+.composer .field label {
+  color: color-mix(in srgb, var(--panel-fg) 70%, transparent);
+}
+
+.composer input[type='text'],
+.composer input[type='email'],
+.composer textarea {
+  background: var(--panel);
+  color: var(--panel-fg);
+  border-color: color-mix(in srgb, var(--panel-fg) 45%, transparent);
+}
+
+.composer [aria-invalid='true'] {
+  border-color: var(--needle);
+}
+
+.composer .btn.primary {
+  background: var(--dial);
+  border-color: var(--dial);
+  color: var(--panel);
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.counter {
+  font: 400 12px/1 var(--mono);
+  text-align: right;
+  color: color-mix(in srgb, var(--panel-fg) 68%, transparent);
+}
+
+.counter.warn {
+  color: var(--dial);
+}
+
+.cf-turnstile {
+  min-height: 65px;
+}
+
+.status {
+  min-height: 18px;
+  font: 400 13px/1.4 var(--mono);
+}
+
+.status.ok {
+  color: var(--dial);
+}
+
+.status.err {
+  color: var(--needle);
+}
+
+/* hidden spam trap for bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

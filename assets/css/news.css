@@ -1,0 +1,43 @@
+/* ---------- news ---------- */
+
+.newsgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 38px;
+}
+
+@media (max-width: 820px) {
+  .newsgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.post time {
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.post p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.post a.more {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  color: var(--fg);
+}

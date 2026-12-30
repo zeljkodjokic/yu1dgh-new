@@ -1,0 +1,84 @@
+/* ---------- photo albums ---------- */
+
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.album {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition:
+    transform 0.25s,
+    border-color 0.2s;
+}
+
+.album:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.album .cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.album .cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.album .abody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 24px;
+}
+
+.album .meta {
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.album p {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.album .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.a-line {
+  fill: none;
+  stroke: var(--dial);
+  stroke-width: 1.5;
+  opacity: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.a-fill {
+  fill: var(--dial);
+}
+
+.a-soft {
+  fill: color-mix(in srgb, var(--dial) 18%, transparent);
+  stroke: var(--dial);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}

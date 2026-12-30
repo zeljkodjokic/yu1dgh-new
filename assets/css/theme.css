@@ -1,0 +1,54 @@
+/* Colour palette: deep green-black panels with amber accents. */
+
+:root {
+  color-scheme: light;
+  --bg: #e6ebe7;
+  --bg2: #d9e0db;
+  --surface: #f3f6f2;
+  --fg: #16262b;
+  --muted: #4a5f66;
+  --line: #b6c3be;
+  --accent: #a84e0c;
+  --accent-ink: #fff6e8;
+  --red: #a84e0c;
+  --panel: #16262b;
+  --panel-fg: #e9e4d3;
+  --dial: #f0a43a;
+  --needle: #ff5a4a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #111b1f;
+    --bg2: #0d1619;
+    --surface: #182830;
+    --fg: #e6e9e2;
+    --muted: #9db0b2;
+    --line: #2b3e45;
+    --accent: #f0a43a;
+    --accent-ink: #1a1206;
+    --red: #f0a43a;
+    --panel: #0a1316;
+    --panel-fg: #e6e2d2;
+    --dial: #f0a43a;
+    --needle: #ff6b5a;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111b1f;
+  --bg2: #0d1619;
+  --surface: #182830;
+  --fg: #e6e9e2;
+  --muted: #9db0b2;
+  --line: #2b3e45;
+  --accent: #f0a43a;
+  --accent-ink: #1a1206;
+  --red: #f0a43a;
+  --panel: #0a1316;
+  --panel-fg: #e6e2d2;
+  --dial: #f0a43a;
+  --needle: #ff6b5a;
+}

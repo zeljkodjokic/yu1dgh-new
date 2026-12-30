@@ -1,0 +1,102 @@
+/* ---------- receiver dial ---------- */
+
+.dial {
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: 14px;
+  background: var(--panel);
+  color: var(--panel-fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 18px 40px -22px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 76px;
+}
+
+.dial canvas {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 34vw, 320px);
+  border-radius: 2px;
+  background: var(--panel);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 14px 22px;
+  align-items: end;
+  padding: 16px 4px 4px;
+}
+
+.readout .lbl {
+  display: block;
+  margin-bottom: 8px;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--panel-fg) 62%, transparent);
+}
+
+.freq {
+  font: 500 clamp(30px, 5vw, 46px) / 1 var(--mono);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dial);
+}
+
+.freq small {
+  margin-left: 6px;
+  font-size: 0.38em;
+  letter-spacing: 0.08em;
+  color: var(--panel-fg);
+}
+
+.sig {
+  min-height: 44px;
+  font: 500 16px/1.35 var(--mono);
+}
+
+.sig.found {
+  color: var(--dial);
+}
+
+.smeter {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--panel-fg) 14%, transparent);
+}
+
+.smeter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--dial);
+  transition: width 0.1s;
+}
+
+.dialfoot {
+  margin-top: 16px;
+  padding: 14px 4px 2px;
+  border-top: 1px solid color-mix(in srgb, var(--panel-fg) 16%, transparent);
+}
+
+.dialfoot p {
+  max-width: 68ch;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--panel-fg) 75%, transparent);
+}
+
+@media (max-width: 640px) {
+  .readout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .readout > :nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
